@@ -1,5 +1,13 @@
 from rest_framework import serializers
 from .models import Autor, Categoria, Libro, Ejemplar, Usuario, Prestamo, Reserva, Multa, Personal, RegistroActividad
+"""
+Creamos el archivo Serializer
+
+Creamos el archivo serializer, que define los serializer basados en Django Rest Framework,
+los cuales se encargan de convertir cada uno de estos modelos en representaciones JSON, y viceversa 
+de esta forma logrando la validacion y el intercambio de los datos entre la Api y los clientes.
+
+"""
 
 class AutorSerializer(serializers.ModelSerializer):
     class Meta:
