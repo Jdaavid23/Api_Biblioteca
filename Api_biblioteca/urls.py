@@ -1,28 +1,20 @@
 """
-URL configuration for Api_biblioteca project.
+Configuracion de las URLs de la Api
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Define rutas de la aplicación usando Django Rest Framework, incluye
+EndPoints CRUD generados por routers y los EndPoints de autenticacion
+basados en JWT.
 """
+
+
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-
-
-
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from biblioteca.views import AutorViewset, CategoriaViewset, LibroViewset, EjemplarViewset, UsuarioViewset, PrestamoViewset, ReservaViewset, MultaViewset, PersonalViewset, RegistroViewset
-#autor categoria libro ejemplar usuario, prestamo, reserva, multa, personal, registro actividad
+
+
+#Registro de los viewsets en el router
 router=DefaultRouter()
 router.register('autor', AutorViewset )
 router.register('categoria', CategoriaViewset)
@@ -39,7 +31,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),
     
-        # 🔐 JWT Auth
+
+#EndPoints de autenticacion JWT
+#Permite obtener y refrescar tokens para acceder a vistas protegidas        
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
