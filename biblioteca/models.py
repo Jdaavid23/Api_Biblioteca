@@ -1,7 +1,11 @@
 from django.db import models
-
 # Create your models here.
+"""
+Modelos imprescindibles del sistema de la biblioteca.
 
+Se define las entidades centrales como lo serian libros, autores, usuarios y prestamos, reservas y multas
+desde luego sus relaciones y aclaraciones sobre un par de funciones internas.
+"""
 class Autor(models.Model):
     nombre=models.CharField(max_length=30)
     apellido=models.CharField(max_length=30)
@@ -30,7 +34,7 @@ class Libro(models.Model):
     descripcion=models.TextField(max_length=300)
     isbn=models.CharField(max_length=20, unique=True)
     anio_publicacion=models.PositiveIntegerField(validators=[validar_anio])
-    IDIOM=[
+    IDIOM=[#colocamos solo los idiomas que tenemos disponibles en los libros justamente para reducir la posibilidad de error
         ('a', 'Español'),
         ('b','Inglés'),
         ('c', 'Portuges'),
@@ -140,7 +144,7 @@ class Reserva(models.Model):
     ]
     estado=models.CharField(max_length=1, choices=ESTAD)
     def __str__(self):
-        return f"El libro {self.Libro} fue reservado por {self.usuario} el dia {self.fecha_reserva}"
+        return f"El libro {self.libro} fue reservado por {self.usuario} el dia {self.fecha_reserva}"
 
 from django.core.validators import MinValueValidator, MaxValueValidator
 class Multa(models.Model):
@@ -165,6 +169,8 @@ class Personal(models.Model):
     rol=models.CharField(max_length=1, choices=RO)
     def __str__(self):
         return f"{self.nombre} {self.rol}"
+
+
 class RegistroActividad(models.Model):
     personal=models.ForeignKey('Personal', on_delete=models.CASCADE, related_name='personas_staff')
     ACCIO=[
