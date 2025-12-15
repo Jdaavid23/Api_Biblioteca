@@ -3,7 +3,13 @@ from rest_framework import viewsets
 from .models import Autor, Categoria, Libro, Ejemplar, Usuario, Prestamo, Reserva, Multa, Personal, RegistroActividad
 from .serializers import AutorSerializer, CategoriaSerializer, LibroSerializer, EjemplarSerializer, UsuarioSerializer, PrestamoSerializer, ReservaSerializer, MultaSerializer, PersonalSerializer, RegistroSerializer
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
-# Create your views here.
+"""
+Vistas de la api de biblioteca
+
+Este archivo crea los ViewSets basados en Django Rest Framework, expone operaciones CRUD
+sobre los modelos principales de la api biblioteca, ademas que se incorpora una capa de seguridad,
+usando los permisos de solo lectura para usuarios no autenticados.
+"""
 
 
 class AutorViewset(viewsets.ModelViewSet):
